@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Free Courses Directory — Free & Paid Courses for the US, UK, Canada, Australia & Europe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6EF; --surface:#FFFFFF; --surface2:#F3EDDF; --ink:#1D2422; --muted:#5A6660;
+  --line:#E3DCCB; --accent:#0E7C66; --accent-ink:#FFFFFF; --accent-soft:#E2F2EC;
+  --amber:#B97A16; --amber-soft:#FBF0DA; --teal-dark:#0B4F42;
+  --chip:#FFFFFF; --shadow:0 1px 2px rgba(29,36,34,.05),0 8px 24px rgba(29,36,34,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1512; --surface:#18211C; --surface2:#1E2A23; --ink:#EDF3EE; --muted:#A7B5AB;
+    --line:#2B3A31; --accent:#35C294; --accent-ink:#08130E; --accent-soft:#17352A;
+    --amber:#E5B45C; --amber-soft:#3A2E14; --teal-dark:#0B4F42;
+    --chip:#18211C; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Hero */
+.hero{background:var(--teal-dark);color:#F2F7F3;padding:26px 0 22px}
+.hero h1{font-size:clamp(1.5rem,3.6vw,2.25rem);font-weight:800;letter-spacing:-.02em;max-width:18ch;line-height:1.2}
+.hero h1 .hl{color:#FFC95C}
+.hero p.lede{margin:10px 0 0;max-width:62ch;color:#CFE3D8;font-size:.94rem;line-height:1.5}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:7px 12px;min-width:104px}
+.stat b{display:block;font-family:"Sora",sans-serif;font-size:1.12rem;color:#fff;line-height:1.2}
+.stat span{font-size:.74rem;color:#BFD8CB}
+.hero-note{margin-top:12px;font-size:.79rem;color:#9DBFA9;line-height:1.45}
+
+/* Controls */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0 12px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.searchbox{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+.searchbox:focus-within{border-color:var(--accent)}
+.searchbox svg{flex:none;color:var(--muted)}
+.searchbox input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;width:100%;padding:10px 0}
+.searchbox input::placeholder{color:var(--muted)}
+.selects{display:flex;gap:10px;flex-wrap:wrap}
+select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:.92rem;max-width:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;min-height:1.75rem;line-height:1.3}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.resultline{margin:14px 2px 0;color:var(--muted);font-size:.92rem}
+.resultline b{color:var(--ink)}
+
+/* Grid */
+main{padding:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.provider{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.cert{font-size:.72rem;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cert.free{background:var(--accent-soft);color:var(--accent)}
+.cert.learn{background:var(--amber-soft);color:var(--amber)}
+.cert.none{background:var(--surface2);color:var(--muted)}
+.pricebadge{font-family:"Sora",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.05em;border-radius:8px;padding:6px 12px;white-space:nowrap}
+.pricebadge.free{background:var(--accent);color:var(--accent-ink)}
+.pricebadge.paid{background:#8A5A00;color:#FFE9B8}
+@media (prefers-color-scheme: dark){ .pricebadge.paid{background:#5C4305;color:#FFD97A} }
+.priceline{font-weight:700;font-size:.95rem}
+.priceline .per{color:var(--muted);font-weight:500;font-size:.85rem}
+.certline{font-size:.82rem;color:var(--muted)}
+.card h3{font-size:1.08rem;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.83rem;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.card a.start{margin-top:4px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;border-radius:10px;padding:11px 16px;min-height:2.75rem}
+.card a.start:hover{filter:brightness(1.07)}
+.empty{display:none;text-align:center;padding:48px 16px;color:var(--muted)}
+.empty h3{color:var(--ink);margin-bottom:6px}
+
+/* Sections */
+section.block{padding:34px 0 6px}
+section.block h2{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+section.block .sub{color:var(--muted);margin:8px 0 18px;max-width:70ch}
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.plat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.plat b{font-family:"Sora",sans-serif;display:block;margin-bottom:3px}
+.plat span{font-size:.87rem;color:var(--muted);display:block}
+.plat a{font-size:.87rem;font-weight:700;text-decoration:none}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.how article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.how h3{font-size:1rem;margin-bottom:6px}
+.how p{margin:0;color:var(--muted);font-size:.92rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:2.25rem}
+details p{color:var(--muted);margin:0 0 14px;font-size:.94rem}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+footer p{margin:0 0 8px;max-width:80ch}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding:22px 0 18px}
+  .hero h1{font-size:1.55rem}
+  .stat{min-width:calc(50% - 4px)}
+  select{flex:1 1 44%}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Every course, <span class="hl">honestly labelled</span> — Free or Paid.</h1>
+    <p class="lede">A hand-picked directory of online courses curated for learners in <strong>Tier 1 countries — the USA, UK, Canada, Australia and Europe</strong>. Every course is in English, from providers employers in these countries recognise — Harvard, MIT, Stanford, Yale, Google, Meta, Microsoft, IBM, Coursera and Udemy. Prices are shown in <strong>US dollars at Tier 1 pricing</strong>, and every single card carries a clear <strong>Free</strong> or <strong>Paid</strong> badge.</p>
+    <div class="stats">
+      <div class="stat"><b id="statCourses">–</b><span>courses listed</span></div>
+      <div class="stat"><b id="statFree">–</b><span>free courses</span></div>
+      <div class="stat"><b id="statPaid">–</b><span>paid courses</span></div>
+      <div class="stat"><b id="statProviders">–</b><span>trusted providers</span></div>
+    </div>
+    <p class="hero-note">Curated for the USA · UK · Canada · Australia · Germany · France · Netherlands · Ireland · Switzerland · Sweden · Norway · Denmark · New Zealand. Green badge = free to learn (the card notes if the certificate costs extra). Brown badge = paid course, with the price in USD where the provider publishes one.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="searchrow">
+      <label class="searchbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="Search courses — try “Python”, “Excel”, “UX”, “marketing”…" aria-label="Search courses" />
+      </label>
+      <div class="selects">
+        <select id="typeSel" aria-label="Filter by price — free or paid">
+          <option value="">Free &amp; Paid</option>
+          <option value="free">Free only</option>
+          <option value="paid">Paid only</option>
+        </select>
+        <select id="levelSel" aria-label="Filter by level">
+          <option value="">All levels</option>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+          <option>All levels</option>
+        </select>
+        <select id="certSel" aria-label="Filter by certificate">
+          <option value="">Any certificate</option>
+          <option value="free">Free certificate</option>
+          <option value="learn">Free to learn, certificate paid</option>
+          <option value="none">No certificate</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <p class="resultline" id="resultLine" aria-live="polite"></p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <h3>No courses match that search</h3>
+    <p>Try a shorter word — like “data”, “design” or “English” — or clear the filters above.</p>
+  </div>
+
+  <section class="block" id="platforms">
+    <h2>Where the courses live</h2>
+    <p class="sub">These platforms host the courses above — some fully free, some paid, most a mix of both. Bookmark the ones that fit your goal.</p>
+    <div class="plat-grid" id="platGrid"></div>
+  </section>
+
+  <section class="block">
+    <h2>Curated for Tier 1 countries</h2>
+    <p class="sub">This directory is built for learners in the <strong>USA, UK, Canada, Australia, Germany, France, the Netherlands, Ireland, Switzerland, Sweden, Norway, Denmark and New Zealand</strong>. That shapes everything on this page:</p>
+    <div class="how">
+      <article>
+        <h3>Providers Tier 1 employers know</h3>
+        <p>Universities and companies whose names carry weight on a US, UK, Canadian, Australian or European CV — Harvard, MIT, Stanford, Yale, the UK's Open University, Google, Meta, Microsoft and IBM — not local platforms for other markets.</p>
+      </article>
+      <article>
+        <h3>Prices in USD, Tier 1 rates</h3>
+        <p>Paid courses show their US-dollar price at Tier 1 pricing — Coursera career certificates at $49/month, Microsoft certification exams at $99 — the same rates a learner in New York, London, Toronto or Sydney would pay.</p>
+      </article>
+      <article>
+        <h3>Exams &amp; careers that match</h3>
+        <p>Career certificates aimed at US/UK/EU job markets, plus prep for the exams Tier 1 countries actually use — SAT, GRE and GMAT for the US, GCSE for the UK, and IELTS / TOEFL for studying and working in English-speaking countries.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Free vs Paid — how pricing works</h2>
+    <p class="sub">Every card in this directory is badged Free or Paid. Here is what those badges mean in practice.</p>
+    <div class="how">
+      <article>
+        <h3>FREE — learn at zero cost</h3>
+        <p>freeCodeCamp, Kaggle Learn, Khan Academy, MIT OpenCourseWare and Google Skillshop are fully free. On Coursera and edX, many courses are also free to learn via the “Audit” / “Full course, no certificate” option — the card notes when only the certificate costs money.</p>
+      </article>
+      <article>
+        <h3>PAID — certificate &amp; career programs</h3>
+        <p>Professional Certificate programs (Google, Meta, IBM on Coursera) run on a subscription — $49/month at US / Tier 1 pricing — and include graded projects and a career certificate recognised by employers across the US, UK, Canada, Australia and Europe. Coursera financial aid can reduce this to free if you apply and are approved.</p>
+      </article>
+      <article>
+        <h3>PAID — one-time &amp; marketplace courses</h3>
+        <p>Udemy-style courses are one-time purchases whose prices change with frequent sales, so those cards say “price varies” instead of printing a number that may be wrong tomorrow. Always check the live price on the course page.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Common questions</h2>
+    <p class="sub"></p>
+    <details>
+      <summary>Which countries is this directory made for?</summary>
+      <p>Learners in Tier 1 countries — the USA, UK, Canada, Australia, Germany, France, the Netherlands, Ireland, Switzerland, Sweden, Norway, Denmark and New Zealand. Every course is taught in English, prices are shown in US dollars at the rates those countries pay, and the certificates listed are the ones employers in those markets recognise. Anyone elsewhere can still take the same courses — only the pricing notes are written for Tier 1 rates.</p>
+    </details>
+    <details>
+      <summary>How do I know if a course is free or paid?</summary>
+      <p>Look at the badge on the top-right of every card: green <strong>FREE</strong> means you can learn the course without paying (the card notes if the optional certificate costs extra); brown <strong>PAID</strong> means the course itself costs money, and the price is printed on the card where the provider publishes one. Use the “Free &amp; Paid” dropdown above the list to show only one kind.</p>
+    </details>
+    <details>
+      <summary>Which free certificate is best for a job?</summary>
+      <p>For proof you can share today at zero cost: freeCodeCamp certifications (web development, Python, data), Google Skillshop certifications (Google Ads, Google Analytics) and Kaggle Learn certificates (data science). Harvard’s CS50 also issues a free CS50 certificate when you complete it through cs50.harvard.edu.</p>
+    </details>
+    <details>
+      <summary>I’m a complete beginner. Where should I start?</summary>
+      <p>For coding: CS50x or freeCodeCamp’s Responsive Web Design. For data: Kaggle Learn’s Python, then Intro to Machine Learning. For office and career skills: Microsoft Learn and Google’s courses on Grow with Google. Use the “Beginner” filter above to narrow the list.</p>
+    </details>
+    <details>
+      <summary>Do I need to install anything?</summary>
+      <p>Most courses run entirely in the browser — freeCodeCamp, Kaggle Learn, Khan Academy and W3Schools need no setup at all. Project-based paths like The Odin Project ask you to install a free code editor on your own computer as part of the learning.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Free Courses Directory</strong> — a curated snapshot compiled on 29 November 2026 for learners in Tier 1 countries (USA, UK, Canada, Australia and Europe), listing both free and paid courses. Prices shown are the providers’ published US-dollar prices at compile time (Coursera subscriptions: $49/month at US / Tier 1 pricing; Udemy prices vary with sales) and can change — always confirm the current price and terms on the course page before enrolling.</p>
+    <p>All course names belong to their providers. Links go to the providers’ official sites, where you enrol directly with them.</p>
+  </div>
+</footer>
+
+<script>
+var COURSES = [
+/* ---------- PROGRAMMING ---------- */
+{t:"CS50x: Introduction to Computer Science",p:"Harvard University (CS50)",u:"https://cs50.harvard.edu/x/",c:"Programming",l:"Beginner",d:"11 weeks · 6–18 hrs/week",type:"free",price:"",cert:"Free certificate (via CS50 site)",desc:"Harvard's famous intro to computer science — C, Python, SQL, HTML/CSS/JS and a final project. The world's most popular free CS course."},
+{t:"CS50's Introduction to Programming with Python",p:"Harvard University (CS50)",u:"https://cs50.harvard.edu/python/",c:"Programming",l:"Beginner",d:"10 weeks",type:"free",price:"",cert:"Free certificate (via CS50 site)",desc:"A gentle, project-based Python course from Harvard — functions, testing, OOP, libraries and a final project."},
+{t:"JavaScript Algorithms and Data Structures",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/",c:"Programming",l:"Beginner",d:"Self-paced · ~300 hrs",type:"free",price:"",cert:"Free certificate",desc:"Learn JavaScript by building a role-playing game, a calorie counter and more — then earn a free verified certification."},
+{t:"Scientific Computing with Python",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/",c:"Programming",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"Free certificate",desc:"Python fundamentals through five real projects — arithmetic formatter, budget app, polygon calculator and more. Find it in the freeCodeCamp curriculum."},
+{t:"Python for Everybody",p:"University of Michigan · Coursera",u:"https://www.coursera.org/",c:"Programming",l:"Beginner",d:"~8 months at 3 hrs/week",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Dr. Chuck's beginner-friendly Python specialization — one of the most enrolled courses on Coursera. Search the title on Coursera and choose the audit option."},
+{t:"Introduction to Computer Science and Programming in Python (6.0001)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/",c:"Programming",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"MIT's own intro course materials — lectures, problem sets and exams, published free on OpenCourseWare."},
+{t:"Learn Python 3",p:"Codecademy",u:"https://www.codecademy.com/",c:"Programming",l:"Beginner",d:"~25 hrs",type:"free",price:"",cert:"Free lessons · Pro certificate paid",desc:"Interactive in-browser Python lessons — syntax, functions, loops, lists and dictionaries, with instant feedback."},
+{t:"Programming in C# — Get Started with C#",p:"Microsoft Learn",u:"https://learn.microsoft.com/",c:"Programming",l:"Beginner",d:"Self-paced modules",type:"free",price:"",cert:"Free badges & trophies (no certificate)",desc:"Microsoft's free learning paths for C#, .NET, GitHub and Azure fundamentals — short modules with knowledge checks."},
+{t:"Foundational C# with Microsoft",p:"freeCodeCamp × Microsoft",u:"https://www.freecodecamp.org/learn/",c:"Programming",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"Free certificate",desc:"Write your first C# code, debug console apps and sit the free Foundational C# certification exam — in the freeCodeCamp curriculum."},
+{t:"The Complete Python Bootcamp: From Zero to Hero",p:"Udemy · Jose Portilla",u:"https://www.udemy.com/",c:"Programming",l:"Beginner",d:"~22 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"One of Udemy's best-selling Python courses — basics to OOP, web scraping, PDFs and three portfolio projects. Search the title on Udemy; price changes with frequent sales."},
+{t:"100 Days of Code: The Complete Python Pro Bootcamp",p:"Udemy · Dr. Angela Yu",u:"https://www.udemy.com/",c:"Programming",l:"Beginner",d:"100 days · ~60 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Build 100 Python projects in 100 days — automation, web, APIs, data science and game development. Search the title on Udemy."},
+{t:"Java Programming Masterclass",p:"Udemy · Tim Buchalka",u:"https://www.udemy.com/",c:"Programming",l:"Beginner",d:"~80 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"A deep Java course covering Java 17/21, OOP, Spring basics and interview preparation. Search the title on Udemy."},
+{t:"Codecademy Pro",p:"Codecademy",u:"https://www.codecademy.com/",c:"Programming",l:"All levels",d:"Subscription",type:"paid",price:"Subscription",cert:"Certificates included",desc:"The paid tier unlocks full career paths (front-end, back-end, data science), projects, quizzes and certificates across dozens of languages."},
+
+/* ---------- WEB DEVELOPMENT ---------- */
+{t:"Responsive Web Design Certification",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/2022/responsive-web-design/",c:"Web Development",l:"Beginner",d:"Self-paced · ~300 hrs",type:"free",price:"",cert:"Free certificate",desc:"HTML and CSS from zero — build a cat photo app, a cafe menu, a tribute page and a portfolio, then claim a free certification."},
+{t:"Front End Development Libraries",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/front-end-development-libraries/",c:"Web Development",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"Free certificate",desc:"Bootstrap, jQuery, Sass, React and Redux — with five projects including a markdown previewer and a drum machine."},
+{t:"Full Stack JavaScript Path",p:"The Odin Project",u:"https://www.theodinproject.com/paths",c:"Web Development",l:"Beginner",d:"Self-paced · project-based",type:"free",price:"",cert:"No certificate",desc:"A complete, free, open-source curriculum — Foundations, then JavaScript, React, Node.js, SQL and a 'Getting Hired' course. Portfolio projects instead of a certificate."},
+{t:"Learn Web Development",p:"MDN · Mozilla",u:"https://developer.mozilla.org/",c:"Web Development",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Mozilla's structured guides to HTML, CSS and JavaScript — the reference documentation developers actually use, with tutorials and assessments."},
+{t:"HTML, CSS & JavaScript Tutorials",p:"W3Schools",u:"https://www.w3schools.com/",c:"Web Development",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"Free to learn · certificate paid",desc:"Try-it-yourself tutorials for HTML, CSS, JavaScript, SQL, Python and 100+ technologies — the quickest way to look something up and practise it."},
+{t:"Meta Front-End Developer Professional Certificate",p:"Meta · Coursera",u:"https://www.coursera.org/",c:"Web Development",l:"Beginner",d:"~7 months at 6 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Meta's job-ready program — HTML/CSS, JavaScript, React, UI principles and a capstone, plus interview preparation. On Coursera subscription at US pricing; financial aid available."},
+{t:"The Web Developer Bootcamp",p:"Udemy · Colt Steele",u:"https://www.udemy.com/",c:"Web Development",l:"Beginner",d:"~74 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"The classic full-stack bootcamp — HTML, CSS, JS, Node, Express, MongoDB and a full campsite project (YelpCamp). Search the title on Udemy."},
+{t:"The Complete Web Development Bootcamp",p:"Udemy · Dr. Angela Yu",u:"https://www.udemy.com/",c:"Web Development",l:"Beginner",d:"~62 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Full-stack web development with HTML, CSS, JavaScript, Node, React and Web3 — build 32+ projects. Search the title on Udemy."},
+
+/* ---------- DATA SCIENCE & AI ---------- */
+{t:"CS50's Introduction to Artificial Intelligence with Python",p:"Harvard University (CS50)",u:"https://cs50.harvard.edu/ai/",c:"Data & AI",l:"Intermediate",d:"7 weeks",type:"free",price:"",cert:"Free certificate (via CS50 site)",desc:"Search, knowledge, uncertainty, machine learning and neural networks — Harvard's intro to the ideas underneath modern AI."},
+{t:"Kaggle Learn: Intro to Machine Learning",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Beginner",d:"~3 hrs",type:"free",price:"",cert:"Free certificate",desc:"Build and validate your first ML model in a few hours, entirely in the browser — then enter a beginner competition."},
+{t:"Kaggle Learn: Python",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Beginner",d:"~5 hrs",type:"free",price:"",cert:"Free certificate",desc:"Hands-on Python for data science — syntax, functions, loops, strings, dictionaries and libraries, with graded exercises."},
+{t:"Kaggle Learn: Pandas",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Intermediate",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Master DataFrames — creating, reading, indexing, grouping, sorting and combining real datasets."},
+{t:"Kaggle Learn: Intro to SQL",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Beginner",d:"~3 hrs",type:"free",price:"",cert:"Free certificate",desc:"Query real datasets with SQL in BigQuery — SELECT, WHERE, GROUP BY, ORDER BY and JOINs, all hands-on."},
+{t:"Machine Learning Crash Course",p:"Google",u:"https://developers.google.com/machine-learning/crash-course",c:"Data & AI",l:"Intermediate",d:"~15 hrs",type:"free",price:"",cert:"No certificate",desc:"Google's fast-paced ML intro used to train its own engineers — real-world case studies, interactive visualisations and TensorFlow exercises."},
+{t:"Elements of AI",p:"University of Helsinki",u:"https://www.elementsofai.com/",c:"Data & AI",l:"Beginner",d:"~30 hrs",type:"free",price:"",cert:"Free certificate",desc:"A no-coding introduction to AI — what AI is, what it can and cannot do, and how it affects society. Taken by 1M+ learners worldwide."},
+{t:"AI for Beginners",p:"Microsoft",u:"https://learn.microsoft.com/",c:"Data & AI",l:"Beginner",d:"12 weeks · 24 lessons",type:"free",price:"",cert:"No certificate",desc:"Microsoft's free GitHub curriculum — neural networks, computer vision, NLP and AI ethics with hands-on labs. Find it via Microsoft Learn."},
+{t:"Google Data Analytics Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~6 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Google's job-ready data program — spreadsheets, SQL, R, Tableau and a capstone case study. Coursera subscription at US pricing; free via financial aid or scholarships."},
+{t:"IBM Data Science Professional Certificate",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~5 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Python, SQL, data visualisation, machine learning and a capstone — IBM's career-entry data science program on Coursera."},
+{t:"Machine Learning Specialization",p:"Stanford · DeepLearning.AI · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Intermediate",d:"~2 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Andrew Ng's updated classic — supervised learning, advanced algorithms, unsupervised learning and recommender systems."},
+{t:"Deep Learning Specialization",p:"DeepLearning.AI · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Advanced",d:"~3 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Neural networks, CNNs, RNNs and sequence models — the five-course program that launched thousands of AI careers."},
+{t:"DataCamp Subscription",p:"DataCamp",u:"https://www.datacamp.com/",c:"Data & AI",l:"All levels",d:"Subscription",type:"paid",price:"Subscription",cert:"Certificates included",desc:"Interactive Python, R, SQL, Tableau and AI courses with in-browser coding — the paid plan unlocks the full catalogue and career tracks."},
+
+/* ---------- IT & CLOUD ---------- */
+{t:"Azure Fundamentals Learning Path (AZ-900 prep)",p:"Microsoft Learn",u:"https://learn.microsoft.com/",c:"IT & Cloud",l:"Beginner",d:"Self-paced modules",type:"free",price:"",cert:"Free badges & trophies (exam paid)",desc:"Describe cloud concepts, Azure architecture, services, management and governance — Microsoft's official free preparation for AZ-900."},
+{t:"GitHub Copilot Fundamentals",p:"Microsoft Learn",u:"https://learn.microsoft.com/",c:"IT & Cloud",l:"Beginner",d:"Self-paced modules",type:"free",price:"",cert:"Free badges & trophies (no certificate)",desc:"Learn to code with AI assistance — Copilot features, prompt engineering and responsible AI, free on Microsoft Learn."},
+{t:"Google IT Support Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"IT & Cloud",l:"Beginner",d:"~6 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Troubleshooting, networking, operating systems, system administration and IT security — Google's entry route into IT jobs."},
+{t:"Microsoft Azure AI Fundamentals (AI-900) Exam",p:"Microsoft",u:"https://learn.microsoft.com/",c:"IT & Cloud",l:"Beginner",d:"Exam · training free on Microsoft Learn",type:"paid",price:"$99 exam",cert:"Microsoft certification",desc:"The training path is free on Microsoft Learn; the proctored certification exam itself costs $99. A recognised first credential in Azure AI."},
+
+/* ---------- BUSINESS ---------- */
+{t:"New Enterprises (15.390)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/",c:"Business",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"MIT Sloan's entrepreneurship course — how to start and build a new venture, with full course materials free on OCW."},
+{t:"Negotiation and Conflict Management (15.667)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/courses/15-667-negotiation-and-conflict-management-spring-2001/",c:"Business",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"MIT's course on negotiation theory and practice — frameworks you can use in business and everyday life."},
+{t:"Principles of Microeconomics (14.01)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/",c:"Business",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Supply, demand, markets and consumer behaviour — MIT's undergraduate microeconomics with lectures and problem sets."},
+{t:"Personal Finance",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"Business",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Saving, budgeting, interest, credit, investing and taxes — practical money skills taught free, with practice exercises."},
+{t:"Excel Skills for Business",p:"Macquarie University · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~6 months at 3 hrs/week",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"From essentials to advanced Excel — formulas, charts, dashboards and macros. Search the title on Coursera."},
+{t:"Google Project Management Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~6 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Project planning, Agile, risk and stakeholder management — Google's career-entry program preparing you for CAPM-level roles."},
+{t:"Microsoft Excel — Beginner to Expert",p:"Udemy",u:"https://www.udemy.com/",c:"Business",l:"All levels",d:"~20+ hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Udemy hosts several best-selling Excel courses (search “Excel Beginner to Advanced”) covering formulas, PivotTables, dashboards and VBA."},
+{t:"LinkedIn Learning Subscription",p:"LinkedIn",u:"https://www.linkedin.com/learning/",c:"Business",l:"All levels",d:"Subscription",type:"paid",price:"Subscription",cert:"Certificates included",desc:"Thousands of business, leadership, software and creative courses, with certificates that post directly to your LinkedIn profile."},
+
+/* ---------- MARKETING ---------- */
+{t:"Fundamentals of Digital Marketing",p:"Google · Grow with Google",u:"https://grow.google/",c:"Marketing",l:"Beginner",d:"~40 hrs",type:"free",price:"",cert:"Free certificate / award",desc:"Google's flagship free marketing course — SEO, SEM, social, email, analytics and e-commerce, across 26 modules."},
+{t:"Google Ads Search Certification",p:"Google Skillshop",u:"https://skillshop.withgoogle.com/",c:"Marketing",l:"Intermediate",d:"~3–4 hrs",type:"free",price:"",cert:"Free certificate (valid 1 year)",desc:"Get certified in Google Ads Search — campaign setup, keywords, ad formats and optimisation. Free training and free exam on Skillshop."},
+{t:"Google Analytics Certification",p:"Google Skillshop",u:"https://skillshop.withgoogle.com/",c:"Marketing",l:"Intermediate",d:"~4 hrs",type:"free",price:"",cert:"Free certificate (valid 1 year)",desc:"Prove GA4 skills — setup, reports, audiences and conversions. The standard analytics credential for marketing roles, free on Skillshop."},
+{t:"Content Marketing Certification",p:"HubSpot Academy",u:"https://academy.hubspot.com/",c:"Marketing",l:"Beginner",d:"~6 hrs",type:"free",price:"",cert:"Free certificate",desc:"Build a content strategy that grows traffic and leads — storytelling, planning, promotion and measurement."},
+{t:"Social Media Marketing Certification",p:"HubSpot Academy",u:"https://academy.hubspot.com/",c:"Marketing",l:"Beginner",d:"~5 hrs",type:"free",price:"",cert:"Free certificate",desc:"Develop an engaging social strategy — content, listening, advertising and ROI — with a free HubSpot certificate."},
+{t:"Google Digital Marketing & E-commerce Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Beginner",d:"~6 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"SEO, SEM, social, email and online stores — Google's full career-entry marketing program on Coursera."},
+{t:"The Complete Digital Marketing Course",p:"Udemy",u:"https://www.udemy.com/",c:"Marketing",l:"Beginner",d:"~20+ hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"A 12-in-1 Udemy best-seller — SEO, YouTube, Facebook, Google Ads, email and analytics in one course. Search the title on Udemy."},
+
+/* ---------- DESIGN ---------- */
+{t:"Canva Design School",p:"Canva",u:"https://www.canva.com/designschool/",c:"Design",l:"Beginner",d:"Self-paced tutorials",type:"free",price:"",cert:"No certificate",desc:"Free tutorials and courses on graphic design basics, branding, presentations and social media design — inside Canva."},
+{t:"Learn Design",p:"Figma",u:"https://www.figma.com/resources/learn-design/",c:"Design",l:"Beginner",d:"Self-paced lessons",type:"free",price:"",cert:"No certificate",desc:"Figma's free lessons on design fundamentals — typography, colour, layout and designing in Figma itself."},
+{t:"Graphic Design Specialization",p:"CalArts · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Beginner",d:"~5 months at 3 hrs/week",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Fundamentals of graphic design, imagemaking, typography and branding from California Institute of the Arts."},
+{t:"Google UX Design Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Beginner",d:"~6 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"User research, wireframes, prototypes in Figma and Adobe XD, and a portfolio of three projects — Google's UX career program."},
+{t:"Figma UI UX Design Essentials",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~12 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"A popular Udemy route into Figma — wireframes, prototypes, design systems and client projects. Search the title on Udemy."},
+{t:"Skillshare Subscription",p:"Skillshare",u:"https://www.skillshare.com/",c:"Design",l:"All levels",d:"Subscription",type:"paid",price:"Subscription",cert:"No formal certificate",desc:"Project-based classes in illustration, design, photography and video — the paid membership unlocks the full catalogue."},
+
+/* ---------- PERSONAL GROWTH ---------- */
+{t:"How to Speak (RES.TLL-005)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/",c:"Personal Growth",l:"All levels",d:"~1 hr video",type:"free",price:"",cert:"No certificate",desc:"Patrick Winston's legendary one-hour talk on how to speak so that people listen — the highest-value hour on this page."},
+{t:"Introduction to Psychology (9.00SC)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/",c:"Personal Growth",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"MIT's full psychology course — brain, perception, learning, memory and mental health, with video lectures and exams."},
+{t:"The Science of Well-Being",p:"Yale University · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~10 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Laurie Santos' course from Yale's most popular class ever — the science of happiness and habits that actually increase it."},
+{t:"Learning How to Learn",p:"Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"All levels",d:"~15 hrs",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Focused vs diffuse thinking, procrastination and memory techniques — one of the most popular courses ever made."},
+{t:"Rhetoric: The Art of Persuasive Writing and Public Speaking",p:"Harvard University · edX",u:"https://www.edx.org/",c:"Personal Growth",l:"Beginner",d:"8 weeks · 2–3 hrs/week",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Build and defend arguments on the page and out loud, from Harvard professor James Engell's on-campus course."},
+
+/* ---------- SCHOOL & EXAMS ---------- */
+{t:"Algebra 1",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced · 17 units",type:"free",price:"",cert:"No certificate",desc:"Foundations, equations, functions, quadratics and more — video lessons with mastery practice, fully free."},
+{t:"Statistics and Probability",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Intermediate",d:"Self-paced · 16 units",type:"free",price:"",cert:"No certificate",desc:"Data analysis, probability, distributions and inference — the complete Khan Academy statistics course."},
+{t:"Official SAT Preparation",p:"Khan Academy × College Board",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"The College Board's only official SAT prep — personalised practice linked to your practice-test results, completely free."},
+/* ---------- EXPANSION: 200+ COURSES (added 29 Nov 2026) ---------- */
+{t:"CS50's Web Programming with Python and JavaScript",p:"Harvard University (CS50)",u:"https://cs50.harvard.edu/web/",c:"Web Development",l:"Intermediate",d:"9 weeks",type:"free",price:"",cert:"Free certificate (via CS50 site)",desc:"Flask, Django, SQL, JavaScript and React basics — build web apps and a final project in Harvard CS50 Web."},
+{t:"CS50's Introduction to Programming with Scratch",p:"Harvard University (CS50)",u:"https://cs50.harvard.edu/scratch/",c:"Programming",l:"Beginner",d:"3 weeks",type:"free",price:"",cert:"Free certificate (via CS50 site)",desc:"A very gentle first step into programming with Scratch — loops, variables and events for absolute beginners and kids."},
+{t:"CS50's Understanding Technology",p:"Harvard University (CS50)",u:"https://cs50.harvard.edu/technology/",c:"Programming",l:"Beginner",d:"6 weeks",type:"free",price:"",cert:"Free certificate (via CS50 site)",desc:"How the internet, multimedia, security and programming actually work — for non-technical learners."},
+{t:"Back End Development and APIs Certification",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/back-end-development-and-apis/",c:"Programming",l:"Intermediate",d:"Self-paced · ~300 hrs",type:"free",price:"",cert:"Free certificate",desc:"Node, Express, MongoDB and Mongoose — build five API projects including a URL shortener and exercise tracker."},
+{t:"Data Analysis with Python Certification",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/data-analysis-with-python/",c:"Programming",l:"Intermediate",d:"Self-paced · ~300 hrs",type:"free",price:"",cert:"Free certificate",desc:"NumPy, Pandas and Matplotlib through real datasets, plus five data analysis projects."},
+{t:"Machine Learning with Python Certification",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/machine-learning-with-python/",c:"Data & AI",l:"Advanced",d:"Self-paced · ~300 hrs",type:"free",price:"",cert:"Free certificate",desc:"TensorFlow, neural networks and natural language processing with five machine learning projects."},
+{t:"Relational Database Certification",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/relational-database/",c:"Programming",l:"Intermediate",d:"Self-paced · ~300 hrs",type:"free",price:"",cert:"Free certificate",desc:"Bash, PostgreSQL and Git in a real terminal environment, with five database projects."},
+{t:"Quality Assurance Certification",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/quality-assurance/",c:"Programming",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"Free certificate",desc:"Testing with Chai, security with HelmetJS and advanced Node and Express projects."},
+{t:"Information Security Certification",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/information-security/",c:"Programming",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"Free certificate",desc:"Pen testing basics, secure APIs and Python security projects including a port scanner."},
+{t:"College Algebra with Python",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/college-algebra-with-python/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"Free certificate",desc:"Learn college algebra by solving problems in Python — graphs, functions and equations coded step by step."},
+{t:"Legacy JavaScript Algorithms and Data Structures",p:"freeCodeCamp",u:"https://www.freecodecamp.org/learn/",c:"Programming",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"Free certificate",desc:"Classic freeCodeCamp JavaScript challenges — algorithms, OOP and functional programming projects."},
+{t:"Learn Java",p:"Codecademy",u:"https://www.codecademy.com/",c:"Programming",l:"Beginner",d:"~25 hrs",type:"free",price:"",cert:"Free lessons · Pro certificate paid",desc:"Java syntax, classes, loops and arrays in Codecademy interactive editor."},
+{t:"Learn C++",p:"Codecademy",u:"https://www.codecademy.com/",c:"Programming",l:"Beginner",d:"~15 hrs",type:"free",price:"",cert:"Free lessons · Pro certificate paid",desc:"Variables, functions, classes and pointers — a hands-on start to C++."},
+{t:"Learn SQL",p:"Codecademy",u:"https://www.codecademy.com/",c:"Web Development",l:"Beginner",d:"~15 hrs",type:"free",price:"",cert:"Free lessons · Pro certificate paid",desc:"Query, filter and join data with SQL in an interactive browser environment."},
+{t:"Learn React",p:"Codecademy",u:"https://www.codecademy.com/",c:"Web Development",l:"Intermediate",d:"~20 hrs",type:"free",price:"",cert:"Free lessons · Pro certificate paid",desc:"Components, props, state, hooks and React Router — build interactive web apps."},
+{t:"Learn CSS",p:"Codecademy",u:"https://www.codecademy.com/",c:"Web Development",l:"Beginner",d:"~20 hrs",type:"free",price:"",cert:"Free lessons · Pro certificate paid",desc:"Selectors, layout, flexbox, grid and responsive design, practised live in the browser."},
+{t:"Google IT Automation with Python Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Programming",l:"Beginner",d:"~8 months at 5 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Python, Git and IT automation at scale — troubleshooting, configuration management and cloud automation from Google."},
+{t:"Meta Back-End Developer Professional Certificate",p:"Meta · Coursera",u:"https://www.coursera.org/",c:"Programming",l:"Beginner",d:"~8 months at 6 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Python, Django, APIs, databases and a capstone back-end project — Meta job-ready program."},
+{t:"Meta iOS Developer Professional Certificate",p:"Meta · Coursera",u:"https://www.coursera.org/",c:"Programming",l:"Beginner",d:"~8 months at 6 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Swift, SwiftUI and iOS app development with a portfolio app and interview preparation."},
+{t:"Meta Android Developer Professional Certificate",p:"Meta · Coursera",u:"https://www.coursera.org/",c:"Programming",l:"Beginner",d:"~10 months at 5 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Kotlin, Android Studio and Jetpack Compose — build Android apps for your portfolio."},
+{t:"IBM Full Stack Software Developer Professional Certificate",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"Web Development",l:"Beginner",d:"~4 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"HTML, CSS, JavaScript, React, Node, Python, Django, containers and a full-stack capstone."},
+{t:"The Complete JavaScript Course: From Zero to Expert",p:"Udemy · Jonas Schmedtmann",u:"https://www.udemy.com/",c:"Programming",l:"Beginner",d:"~69 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Modern JavaScript in depth — fundamentals, DOM, OOP, async, modules and real projects. Search the title on Udemy."},
+{t:"React — The Complete Guide (incl. Hooks, React Router, Redux)",p:"Udemy · Maximilian Schwarzmüller",u:"https://www.udemy.com/",c:"Web Development",l:"Intermediate",d:"~48 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"React from basics to advanced — hooks, Redux, Next.js basics and deployment. Search the title on Udemy."},
+{t:"The Complete SQL Bootcamp: Go from Zero to Hero",p:"Udemy · Jose Portilla",u:"https://www.udemy.com/",c:"Programming",l:"Beginner",d:"~9 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"PostgreSQL for data analysis — queries, joins, group by and database creation. Search the title on Udemy."},
+{t:"Modern HTML & CSS From The Beginning",p:"Udemy · Brad Traversy",u:"https://www.udemy.com/",c:"Web Development",l:"Beginner",d:"~21 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Build responsive websites with HTML5, CSS3, Flexbox, Grid and Sass. Search the title on Udemy."},
+{t:"Node.js, Express, MongoDB & More: The Complete Bootcamp",p:"Udemy · Jonas Schmedtmann",u:"https://www.udemy.com/",c:"Web Development",l:"Intermediate",d:"~42 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Build a complete back-end application with Node, Express, MongoDB, Mongoose and Stripe. Search the title on Udemy."},
+{t:"Angular — The Complete Guide",p:"Udemy · Maximilian Schwarzmüller",u:"https://www.udemy.com/",c:"Web Development",l:"Intermediate",d:"~55 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Components, directives, services, routing, forms and deployment in Angular. Search the title on Udemy."},
+{t:"Vue — The Complete Guide (incl. Router & Composition API)",p:"Udemy · Maximilian Schwarzmüller",u:"https://www.udemy.com/",c:"Web Development",l:"Intermediate",d:"~19 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Vue 3 from scratch — components, animations, Vuex, Router and Composition API. Search the title on Udemy."},
+{t:"HTML, CSS, and Javascript for Web Developers",p:"Johns Hopkins University · Coursera",u:"https://www.coursera.org/",c:"Web Development",l:"Beginner",d:"~3 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Build responsive web pages and a restaurant site with HTML, CSS and JavaScript."},
+{t:"Web Design for Everybody: Basics of Web Development & Coding",p:"University of Michigan · Coursera",u:"https://www.coursera.org/",c:"Web Development",l:"Beginner",d:"~6 months at 3 hrs/week",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"HTML5, CSS3, JavaScript and responsive design for complete beginners."},
+{t:"Introduction to Web Development",p:"University of California, Davis · Coursera",u:"https://www.coursera.org/",c:"Web Development",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"How websites work — HTML, CSS, JavaScript and hosting fundamentals."},
+{t:"Full-Stack Web Development with React Specialization",p:"HKUST · Coursera",u:"https://www.coursera.org/",c:"Web Development",l:"Intermediate",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Bootstrap, React, React Native and Node/Express server-side development."},
+{t:"WordPress for Beginners — Master WordPress Quickly",p:"Udemy",u:"https://www.udemy.com/",c:"Web Development",l:"Beginner",d:"~10 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Build a responsive WordPress website without coding — hosting, themes, plugins and SEO basics. Search the title on Udemy."},
+{t:"PHP for Beginners — Become a PHP Master",p:"Udemy",u:"https://www.udemy.com/",c:"Web Development",l:"Beginner",d:"~38 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"PHP and MySQL by building a CMS system from scratch. Search the title on Udemy."},
+{t:"Kaggle Learn: Data Visualization",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Beginner",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Charts that tell a story — line charts, bar charts, heatmaps and more with Seaborn."},
+{t:"Kaggle Learn: Data Cleaning",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Intermediate",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Handle missing values, scaling, dates and inconsistent data in real datasets."},
+{t:"Kaggle Learn: Feature Engineering",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Intermediate",d:"~5 hrs",type:"free",price:"",cert:"Free certificate",desc:"Create better features — target encoding, clustering and dimensionality reduction."},
+{t:"Kaggle Learn: Intro to Deep Learning",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Intermediate",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Build neural networks with TensorFlow and Keras for computer vision tasks."},
+{t:"Kaggle Learn: Computer Vision",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Intermediate",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Convolutional neural networks, transfer learning and data augmentation for images."},
+{t:"Kaggle Learn: Time Series",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Intermediate",d:"~5 hrs",type:"free",price:"",cert:"Free certificate",desc:"Forecasting with trends, seasonality and hybrid models on real time-series data."},
+{t:"Kaggle Learn: Machine Learning Explainability",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Advanced",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Permutation importance, partial plots and SHAP values to explain model predictions."},
+{t:"Kaggle Learn: Intro to AI Ethics",p:"Kaggle (Google)",u:"https://www.kaggle.com/learn",c:"Data & AI",l:"Beginner",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Bias, fairness and accountability in AI systems, with hands-on exercises."},
+{t:"AI For Everyone",p:"DeepLearning.AI · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Andrew Ng non-technical introduction to AI — what it can do, how to build AI projects and AI in society."},
+{t:"Generative AI for Everyone",p:"DeepLearning.AI · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~3 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"How generative AI works, how to use it at work and how to build simple AI applications."},
+{t:"ChatGPT Prompt Engineering for Developers",p:"DeepLearning.AI",u:"https://www.deeplearning.ai/",c:"Data & AI",l:"Beginner",d:"~1.5 hrs",type:"free",price:"",cert:"No certificate",desc:"Short course from DeepLearning.AI and OpenAI — prompt patterns, summarising, inferring and building a chatbot."},
+{t:"Python for Data Science, AI & Development",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~5 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Python basics, data structures, APIs and libraries like Pandas and NumPy from IBM."},
+{t:"Google Advanced Data Analytics Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Advanced",d:"~6 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Statistics, regression, machine learning and Tableau for senior data analyst roles."},
+{t:"Google Business Intelligence Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Intermediate",d:"~2 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Dashboards, data models and stakeholder reporting with BigQuery and Tableau."},
+{t:"IBM Data Analyst Professional Certificate",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~4 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Excel, SQL, Python, Cognos and data visualisation for entry-level analyst jobs."},
+{t:"IBM Machine Learning Professional Certificate",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Intermediate",d:"~3 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Supervised and unsupervised learning, deep learning and a machine learning capstone."},
+{t:"Microsoft Power BI Data Analyst Professional Certificate",p:"Microsoft · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~5 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Power BI, data modelling and DAX — prepares for the Microsoft PL-300 exam."},
+{t:"TensorFlow Developer Professional Certificate",p:"DeepLearning.AI · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Intermediate",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Build TensorFlow models for computer vision, NLP and time series."},
+{t:"Natural Language Processing Specialization",p:"DeepLearning.AI · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Advanced",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Sentiment analysis, translation, summarisation and chatbots with attention models."},
+{t:"Statistics with Python Specialization",p:"University of Michigan · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Intermediate",d:"~3 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Statistical analysis in Python — visualisation, inference and Bayesian methods."},
+{t:"Data Visualization with Tableau Specialization",p:"UC Davis · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~5 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Create Tableau dashboards and data stories for business decisions."},
+{t:"Big Data Specialization",p:"UC San Diego · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Intermediate",d:"~5 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Hadoop, Spark and big data analytics with a graph analytics capstone."},
+{t:"Machine Learning with Python",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Intermediate",d:"~3 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Regression, classification, clustering and recommender systems in Python."},
+{t:"Prompt Engineering for ChatGPT",p:"Vanderbilt University · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~18 hrs",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Write effective prompts for work, study and creative tasks with large language models."},
+{t:"Excel Basics for Data Analysis",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"Data & AI",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Spreadsheets for data analysis — cleaning, sorting, filtering and pivot tables."},
+{t:"Introduction to Cybersecurity",p:"Cisco Networking Academy",u:"https://www.netacad.com/",c:"IT & Cloud",l:"Beginner",d:"~6 hrs",type:"free",price:"",cert:"Free badge / certificate",desc:"Cyber threats, vulnerabilities and how to protect personal and business data — free from Cisco."},
+{t:"Networking Basics",p:"Cisco Networking Academy",u:"https://www.netacad.com/",c:"IT & Cloud",l:"Beginner",d:"~22 hrs",type:"free",price:"",cert:"Free badge / certificate",desc:"How networks work — types, protocols, IP addressing and basic troubleshooting."},
+{t:"Linux Unhatched",p:"Cisco Networking Academy",u:"https://www.netacad.com/",c:"IT & Cloud",l:"Beginner",d:"~8 hrs",type:"free",price:"",cert:"Free badge / certificate",desc:"A first hands-on taste of Linux command line inside a virtual machine."},
+{t:"IT Essentials: PC Hardware and Software",p:"Cisco Networking Academy",u:"https://www.netacad.com/",c:"IT & Cloud",l:"Beginner",d:"~70 hrs",type:"free",price:"",cert:"Free badge / certificate",desc:"PC hardware, operating systems, networking and security — aligns with CompTIA A+ basics."},
+{t:"AWS Cloud Practitioner Essentials",p:"Amazon Web Services",u:"https://aws.amazon.com/training/",c:"IT & Cloud",l:"Beginner",d:"~6 hrs",type:"free",price:"",cert:"No certificate",desc:"Official AWS free training for Cloud Practitioner — cloud concepts, services, security and pricing."},
+{t:"Google Cloud Computing Foundations",p:"Google Cloud Skills Boost",u:"https://www.cloudskillsboost.google/",c:"IT & Cloud",l:"Beginner",d:"Self-paced labs",type:"free",price:"",cert:"Free badges (labs may need credits)",desc:"Cloud infrastructure, networking, security and data basics on Google Cloud Skills Boost."},
+{t:"Azure Data Fundamentals Learning Path (DP-900 prep)",p:"Microsoft Learn",u:"https://learn.microsoft.com/",c:"IT & Cloud",l:"Beginner",d:"Self-paced modules",type:"free",price:"",cert:"Free badges & trophies (exam paid)",desc:"Core data concepts, relational and non-relational data and analytics on Azure."},
+{t:"Azure Security Fundamentals Learning Path (SC-900 prep)",p:"Microsoft Learn",u:"https://learn.microsoft.com/",c:"IT & Cloud",l:"Beginner",d:"Self-paced modules",type:"free",price:"",cert:"Free badges & trophies (exam paid)",desc:"Security, compliance and identity concepts and Microsoft cloud security services."},
+{t:"Power Platform Fundamentals Learning Path (PL-900 prep)",p:"Microsoft Learn",u:"https://learn.microsoft.com/",c:"IT & Cloud",l:"Beginner",d:"Self-paced modules",type:"free",price:"",cert:"Free badges & trophies (exam paid)",desc:"Power Apps, Power Automate, Power BI and Power Virtual Agents basics on Microsoft Learn."},
+{t:"Google Cybersecurity Professional Certificate",p:"Google · Coursera",u:"https://www.coursera.org/",c:"IT & Cloud",l:"Beginner",d:"~6 months at 10 hrs/week",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Security foundations, Linux, SQL, SIEM tools and Python for cybersecurity jobs."},
+{t:"IBM Cybersecurity Analyst Professional Certificate",p:"IBM · Coursera",u:"https://www.coursera.org/",c:"IT & Cloud",l:"Beginner",d:"~4 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Network security, endpoint protection, incident response and compliance from IBM."},
+{t:"Microsoft Cybersecurity Analyst Professional Certificate",p:"Microsoft · Coursera",u:"https://www.coursera.org/",c:"IT & Cloud",l:"Beginner",d:"~6 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Azure security, threat mitigation and SC-900 preparation from Microsoft."},
+{t:"AWS Fundamentals Specialization",p:"Amazon Web Services · Coursera",u:"https://www.coursera.org/",c:"IT & Cloud",l:"Beginner",d:"~4 months",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Cloud concepts, security, networking and serverless on AWS."},
+{t:"Google Cloud Fundamentals: Core Infrastructure",p:"Google Cloud · Coursera",u:"https://www.coursera.org/",c:"IT & Cloud",l:"Beginner",d:"~1 week",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Google Cloud resources, virtual machines, storage and container basics."},
+{t:"CompTIA Security+ (SY0-701) Complete Course",p:"Udemy · Jason Dion",u:"https://www.udemy.com/",c:"IT & Cloud",l:"Intermediate",d:"~30 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Full Security+ exam preparation with practice questions. Search the title on Udemy."},
+{t:"AWS Certified Solutions Architect — Associate",p:"Udemy · Stephane Maarek",u:"https://www.udemy.com/",c:"IT & Cloud",l:"Intermediate",d:"~27 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Hands-on AWS architecture course for the SAA-C03 exam. Search the title on Udemy."},
+{t:"Docker and Kubernetes: The Complete Guide",p:"Udemy · Stephen Grider",u:"https://www.udemy.com/",c:"IT & Cloud",l:"Intermediate",d:"~22 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Build, test and deploy containerised apps with Docker and Kubernetes. Search the title on Udemy."},
+{t:"Ultimate Azure Fundamentals (AZ-900) Course",p:"Udemy",u:"https://www.udemy.com/",c:"IT & Cloud",l:"Beginner",d:"~10 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Exam-focused AZ-900 preparation with practice tests. Search Azure AZ-900 on Udemy."},
+{t:"Terraform on AWS — Infrastructure as Code",p:"Udemy",u:"https://www.udemy.com/",c:"IT & Cloud",l:"Intermediate",d:"~12 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Automate AWS infrastructure with Terraform from basics to modules. Search the title on Udemy."},
+{t:"Linux for Beginners",p:"Udemy",u:"https://www.udemy.com/",c:"IT & Cloud",l:"Beginner",d:"~8 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Linux command line, file system, permissions and shell basics for IT jobs. Search Linux on Udemy."},
+{t:"Financial Markets",p:"Yale University · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~7 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Robert Shiller Yale course — risk, insurance, banking and behavioural finance."},
+{t:"Introduction to Marketing",p:"Wharton · University of Pennsylvania · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Branding, customer centricity and go-to-market strategies from Wharton."},
+{t:"Business Foundations Specialization",p:"Wharton · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~7 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Marketing, accounting, operations, finance and people management from Wharton."},
+{t:"Entrepreneurship Specialization",p:"Wharton · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Launch, finance and grow a startup — idea to pitch, from Wharton."},
+{t:"Business Strategy Specialization",p:"University of Virginia Darden · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Intermediate",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Strategic analysis, formulation and implementation for managers."},
+{t:"Financial Accounting Fundamentals",p:"University of Virginia · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Balance sheets, income statements and cash flow — how to read financial reports."},
+{t:"Strategic Management",p:"Copenhagen Business School · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Intermediate",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Competitive advantage, industry analysis and corporate strategy."},
+{t:"Business Analytics Specialization",p:"Wharton · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Intermediate",d:"~5 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Data analytics for customer, operations, people and accounting decisions."},
+{t:"Intuit Academy Bookkeeping Professional Certificate",p:"Intuit · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~4 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Bookkeeping, accounting cycle and financial statements for bookkeeper roles."},
+{t:"Foundations of Project Management",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"First course of Google Project Management certificate — roles, life cycle and Agile basics, free to audit."},
+{t:"Agile Project Management",p:"Google · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Scrum, Kanban and Agile values from Google project management program, free to audit."},
+{t:"PMP Certification Exam Prep Course",p:"Udemy · Joseph Phillips",u:"https://www.udemy.com/",c:"Business",l:"Intermediate",d:"~30 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"35 PDUs for PMP exam — project management processes, Agile and practice exams. Search the title on Udemy."},
+{t:"Product Management Fundamentals",p:"Udemy",u:"https://www.udemy.com/",c:"Business",l:"Beginner",d:"~6 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Product discovery, roadmaps, metrics and stakeholder work. Search Product Management on Udemy."},
+{t:"MBA in a Box: Business Lessons from a CEO",p:"Udemy · 365 Careers",u:"https://www.udemy.com/",c:"Business",l:"Beginner",d:"~60 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Strategy, marketing, finance, HR and management in one large Udemy course. Search the title on Udemy."},
+{t:"Management Skills: New Manager Training",p:"Udemy · Chris Croft",u:"https://www.udemy.com/",c:"Business",l:"Beginner",d:"~4 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Practical people management — delegation, motivation, difficult conversations. Search Chris Croft on Udemy."},
+{t:"Supply Chain Management Specialization",p:"Rutgers University · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Intermediate",d:"~5 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Logistics, operations, planning and supply chain finance from Rutgers."},
+{t:"Introduction to Finance and Accounting Specialization",p:"Wharton · Coursera",u:"https://www.coursera.org/",c:"Business",l:"Beginner",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Corporate finance and financial accounting foundations from Wharton."},
+{t:"Successful Negotiation: Essential Strategies and Skills",p:"University of Michigan · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~7 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Plan, bargain and close deals — Michigan popular negotiation course for work and life."},
+{t:"SEO Specialization",p:"UC Davis · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Beginner",d:"~5 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Keyword research, on-page and off-page SEO, link building and SEO reporting."},
+{t:"Meta Social Media Marketing Professional Certificate",p:"Meta · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Beginner",d:"~5 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Social strategy, content, advertising with Meta Ads Manager and analytics."},
+{t:"Meta Marketing Analytics Professional Certificate",p:"Meta · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Intermediate",d:"~5 months",type:"paid",price:"$49/month",cert:"Career certificate included",desc:"Marketing data, Python, statistics and Meta marketing science methods."},
+{t:"Digital Marketing Specialization",p:"University of Illinois · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Beginner",d:"~8 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Digital marketing analytics, SEO, SEM, social and 3D printing revolution capstone."},
+{t:"Google SEO Fundamentals",p:"UC Davis · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"How search engines work and how to optimise sites for users and crawlers."},
+{t:"Email Marketing Certification",p:"HubSpot Academy",u:"https://academy.hubspot.com/",c:"Marketing",l:"Beginner",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Build, send and measure email campaigns that nurture leads and customers."},
+{t:"Inbound Marketing Certification",p:"HubSpot Academy",u:"https://academy.hubspot.com/",c:"Marketing",l:"Beginner",d:"~5 hrs",type:"free",price:"",cert:"Free certificate",desc:"Attract, engage and delight customers with inbound methodology and content."},
+{t:"SEO Certification Course",p:"HubSpot Academy",u:"https://academy.hubspot.com/",c:"Marketing",l:"Beginner",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Technical SEO, link building and keyword strategy from HubSpot Academy, free."},
+{t:"Digital Advertising Certification",p:"HubSpot Academy",u:"https://academy.hubspot.com/",c:"Marketing",l:"Beginner",d:"~4 hrs",type:"free",price:"",cert:"Free certificate",desc:"Plan paid campaigns across search and social with targeting and measurement."},
+{t:"Marketing Analytics",p:"University of Virginia Darden · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Intermediate",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Measure brand, customer lifetime value and campaign ROI with data."},
+{t:"Content Strategy for Professionals",p:"Northwestern University · Coursera",u:"https://www.coursera.org/",c:"Marketing",l:"Intermediate",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Engage audiences with strategic, measurable content across platforms."},
+{t:"Facebook Ads & Facebook Marketing Mastery",p:"Udemy",u:"https://www.udemy.com/",c:"Marketing",l:"Beginner",d:"~12 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Meta ads from setup to scaling — pixel, audiences, retargeting and creatives. Search the title on Udemy."},
+{t:"Instagram Marketing: Complete Guide to Instagram Growth",p:"Udemy",u:"https://www.udemy.com/",c:"Marketing",l:"Beginner",d:"~8 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Grow and monetise an Instagram account — content, reels, hashtags and ads. Search the title on Udemy."},
+{t:"Copywriting Secrets — Write Copy That Sells",p:"Udemy",u:"https://www.udemy.com/",c:"Marketing",l:"Beginner",d:"~6 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Sales pages, emails and ads — copywriting frameworks that convert. Search the title on Udemy."},
+{t:"YouTube Masterclass — Your Complete Guide to YouTube",p:"Udemy",u:"https://www.udemy.com/",c:"Marketing",l:"Beginner",d:"~9 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Channel setup, filming, SEO, thumbnails and monetisation on YouTube. Search the title on Udemy."},
+{t:"UI / UX Design Specialization",p:"CalArts · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Beginner",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Visual design, wireframing, prototyping and UX research from CalArts."},
+{t:"Interaction Design Specialization",p:"UC San Diego · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Intermediate",d:"~10 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Human-centred design, prototyping, experiments and information design."},
+{t:"Fundamentals of Graphic Design",p:"CalArts · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"First course of CalArts Graphic Design — imagemaking, typography and composition basics, free to audit."},
+{t:"Introduction to User Experience Design",p:"Georgia Tech · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"UX process — discovery, design, prototyping and evaluation."},
+{t:"Design Thinking for Innovation",p:"University of Virginia Darden · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Solve problems with design thinking tools from Darden."},
+{t:"Adobe Photoshop Complete Course: Beginner to Advanced",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~30 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Photo editing, retouching, compositing and design projects in Photoshop. Search the title on Udemy."},
+{t:"Adobe Illustrator CC — Essentials Training Course",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~12 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Vector illustration, logos and icons in Adobe Illustrator. Search the title on Udemy."},
+{t:"Logo Design Fundamentals",p:"Udemy · Lindsay Marsh",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~8 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Design memorable logos with typography, colour and client process. Search Lindsay Marsh on Udemy."},
+{t:"Graphic Design Masterclass — Learn GREAT Design",p:"Udemy · Lindsay Marsh",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~30 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Photoshop, Illustrator and InDesign theory and projects in one course. Search the title on Udemy."},
+{t:"Blender Complete Course — 3D Modelling for Beginners",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~20 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Model, texture, light and render 3D scenes in Blender. Search Blender on Udemy."},
+{t:"After Effects Motion Graphics & Animation",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Intermediate",d:"~15 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Animate titles, logos and social videos in Adobe After Effects. Search the title on Udemy."},
+{t:"Photography Masterclass: A Complete Guide to Photography",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~25 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Camera settings, composition, lighting and editing for beginners. Search the title on Udemy."},
+{t:"Figma Advanced — Design Systems & Prototyping",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Intermediate",d:"~10 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Components, variants, auto layout and design systems in Figma. Search Figma on Udemy."},
+{t:"Canva Graphic Design Masterclass",p:"Udemy",u:"https://www.udemy.com/",c:"Design",l:"Beginner",d:"~8 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Create social posts, presentations and brand kits in Canva. Search the title on Udemy."},
+{t:"Typography in Graphic Design",p:"CalArts · Coursera",u:"https://www.coursera.org/",c:"Design",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Letterforms, type selection and expressive typography from CalArts, free to audit."},
+{t:"Mindshift: Break Through Obstacles to Learning",p:"McMaster University · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Companion to Learning How to Learn — career change, lifelong learning and hidden potential."},
+{t:"Finding Purpose and Meaning in Life",p:"University of Michigan · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Live a life of purpose using science, philosophy and practical exercises."},
+{t:"Positive Psychology Specialization",p:"University of Pennsylvania · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Martin Seligman science of well-being, resilience and character strengths."},
+{t:"Introduction to Personal Branding",p:"University of Virginia · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Build and maintain a personal brand on social media with purpose."},
+{t:"Work Smarter, Not Harder: Time Management",p:"UC Irvine · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Prioritise, delegate and beat procrastination for personal and professional productivity."},
+{t:"Foundations of Mindfulness",p:"Rice University · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Mindfulness practices for focus, stress and emotional balance."},
+{t:"Creative Thinking: Techniques and Tools for Success",p:"Imperial College London · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Generate and evaluate ideas systematically for work and projects."},
+{t:"Creative Writing Specialization",p:"Wesleyan University · Coursera",u:"https://www.coursera.org/",c:"Personal Growth",l:"Beginner",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Short story, narrative essay and memoir — craft workshops from Wesleyan."},
+{t:"Public Speaking Masterclass",p:"Udemy",u:"https://www.udemy.com/",c:"Personal Growth",l:"Beginner",d:"~6 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Speak with confidence — structure, delivery, slides and handling nerves. Search Public Speaking on Udemy."},
+{t:"Speed Reading & Memory Mastery",p:"Udemy",u:"https://www.udemy.com/",c:"Personal Growth",l:"Beginner",d:"~5 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Read faster and remember more with memory palace and focus techniques. Search the title on Udemy."},
+{t:"Emotional Intelligence at Work",p:"Udemy",u:"https://www.udemy.com/",c:"Personal Growth",l:"Beginner",d:"~4 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Self-awareness, empathy and communication for better teamwork. Search Emotional Intelligence on Udemy."},
+{t:"Complete Productivity Masterclass",p:"Udemy",u:"https://www.udemy.com/",c:"Personal Growth",l:"Beginner",d:"~8 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Goals, habits, deep work and digital tools for getting things done. Search Productivity on Udemy."},
+{t:"Critical Thinking & Problem Solving",p:"Udemy",u:"https://www.udemy.com/",c:"Personal Growth",l:"Beginner",d:"~5 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Analyse arguments, spot fallacies and make better decisions. Search Critical Thinking on Udemy."},
+{t:"Communication Skills for Professionals",p:"Udemy",u:"https://www.udemy.com/",c:"Personal Growth",l:"Beginner",d:"~6 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Meetings, presentations, writing and difficult conversations at work. Search Communication Skills on Udemy."},
+{t:"Pre-Algebra",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Factors, fractions, exponents, ratios and equations — foundation for all school maths."},
+{t:"Geometry",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Shapes, angles, transformations, congruence and trigonometry basics with practice."},
+{t:"High School Biology",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Cells, genetics, evolution, ecology and human biology for school students."},
+{t:"High School Chemistry",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Atoms, reactions, bonding and acids-bases with worked examples."},
+{t:"High School Physics",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Forces, motion, energy, waves and electricity for school physics."},
+{t:"World History",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Ancient to modern world history with maps, timelines and source analysis."},
+{t:"Grammar",p:"Khan Academy",u:"https://www.khanacademy.org/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Parts of speech, punctuation and sentence structure — English grammar made clear."},
+{t:"Single Variable Calculus (18.01SC)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/",c:"School & Exams",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"MIT calculus — derivatives, integrals and applications with full problem sets and exams."},
+{t:"Linear Algebra (18.06)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/",c:"School & Exams",l:"Intermediate",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Gilbert Strang legendary linear algebra lectures — vectors, matrices and eigenvalues, free on OCW."},
+{t:"Introduction to Biology — The Secret of Life (7.012)",p:"MIT OpenCourseWare",u:"https://ocw.mit.edu/",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"MIT introductory biology — genetics, biochemistry and molecular biology materials free on OCW."},
+{t:"TOEFL Test Preparation: The Insider's Guide",p:"ETS · edX",u:"https://www.edx.org/",c:"School & Exams",l:"Intermediate",d:"~6 weeks",type:"free",price:"",cert:"Free to learn (audit) · certificate paid",desc:"Official ETS preparation — reading, listening, speaking and writing strategies for TOEFL."},
+{t:"IELTS Preparation Specialization",p:"UC Irvine · Coursera",u:"https://www.coursera.org/",c:"School & Exams",l:"Intermediate",d:"~4 months",type:"paid",price:"$49/month",cert:"Certificate included",desc:"Listening, reading, writing and speaking preparation for IELTS Academic."},
+{t:"GRE Complete Prep Course",p:"Udemy",u:"https://www.udemy.com/",c:"School & Exams",l:"Intermediate",d:"~30 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"Quant, verbal and analytical writing preparation for GRE. Search GRE on Udemy."},
+{t:"GMAT Complete Prep Course",p:"Udemy",u:"https://www.udemy.com/",c:"School & Exams",l:"Intermediate",d:"~25 hrs video",type:"paid",price:"Price varies",cert:"Certificate included",desc:"GMAT quant, verbal and data insights preparation with practice questions. Search GMAT on Udemy."},
+{t:"BBC Bitesize GCSE Revision",p:"BBC Bitesize",u:"https://www.bbc.co.uk/bitesize",c:"School & Exams",l:"Beginner",d:"Self-paced",type:"free",price:"",cert:"No certificate",desc:"Free UK GCSE revision — maths, English, science and more with quizzes and guides from the BBC."},
+{t:"Introduction to Cyber Security",p:"The Open University · FutureLearn",u:"https://www.futurelearn.com/",c:"IT & Cloud",l:"Beginner",d:"8 weeks · ~3 hrs/week",type:"free",price:"",cert:"Free to learn · certificate paid",desc:"The UK Open University's popular course on FutureLearn — cyber threats, cryptography, network security and digital forensics. Search the title on FutureLearn."},
+{t:"English for the Workplace",p:"British Council · FutureLearn",u:"https://www.futurelearn.com/",c:"Personal Growth",l:"Beginner",d:"~4 weeks",type:"free",price:"",cert:"Free to learn · certificate paid",desc:"British Council English for job-seekers and working professionals — finding a job, interviews, emails and workplace communication. Search the title on FutureLearn."},
+{t:"OpenLearn Free Courses (1,000+)",p:"The Open University (UK)",u:"https://www.open.edu/openlearn/",c:"Personal Growth",l:"All levels",d:"Self-paced · 1–100 hrs",type:"free",price:"",cert:"Free statement of participation",desc:"Over a thousand free short courses from the UK's Open University — business, money, health, science, languages and history, each with a free statement of participation."}
+];
+
+var PLATFORMS = [
+{n:"freeCodeCamp",d:"100% free coding certifications — web dev, JavaScript, Python, data, ML.",u:"https://www.freecodecamp.org/learn/"},
+{n:"Coursera",d:"University & company courses — many free to audit; career certificates $49/month.",u:"https://www.coursera.org/"},
+{n:"edX",d:"Harvard & MIT's platform — audit most courses free, pay only for verified certificates.",u:"https://www.edx.org/"},
+{n:"Udemy",d:"Marketplace of paid courses in everything — prices vary with frequent sales.",u:"https://www.udemy.com/"},
+{n:"Khan Academy",d:"Fully free school & college learning — maths, science, computing, finance.",u:"https://www.khanacademy.org/"},
+{n:"MIT OpenCourseWare",d:"2,500+ real MIT courses published free — notes, assignments, exams, videos.",u:"https://ocw.mit.edu/"},
+{n:"Harvard CS50",d:"Harvard's CS courses, free on its own site — with a free CS50 certificate.",u:"https://cs50.harvard.edu/x/"},
+{n:"Google Skillshop",d:"Free Google Ads & Analytics certifications, valid one year.",u:"https://skillshop.withgoogle.com/"},
+{n:"Grow with Google",d:"Google's free courses & career programs hub.",u:"https://grow.google/"},
+{n:"Microsoft Learn",d:"Free Azure, AI, data, C# and GitHub learning paths with badges.",u:"https://learn.microsoft.com/"},
+{n:"Kaggle Learn",d:"Free 3–5 hr hands-on data science micro-courses with certificates.",u:"https://www.kaggle.com/learn"},
+{n:"The Odin Project",d:"Free open-source full-stack web development curriculum.",u:"https://www.theodinproject.com/paths"},
+{n:"HubSpot Academy",d:"Free marketing, sales & service certifications.",u:"https://academy.hubspot.com/"},
+{n:"Codecademy",d:"Interactive coding lessons — free basics, Pro paths by subscription.",u:"https://www.codecademy.com/"},
+{n:"FutureLearn",d:"UK platform founded by The Open University — short courses from UK & European universities, many free to join.",u:"https://www.futurelearn.com/"},
+{n:"OpenLearn",d:"The Open University's (UK) free learning site — 1,000+ free courses with statements of participation.",u:"https://www.open.edu/openlearn/"}
+];
+
+var CATS = ["All","Programming","Web Development","Data & AI","IT & Cloud","Business","Marketing","Design","Personal Growth","School & Exams"];
+var activeCat = "All";
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function certClass(c){ if(c.indexOf("Free certificate")===0||c.indexOf("Free badges")===0) return "free"; if(c.indexOf("No certificate")===0||c.indexOf("No formal")===0) return "none"; if(c.indexOf("Certificate included")===0||c.indexOf("Certificates included")===0||c.indexOf("Microsoft certification")===0) return "incl"; return "learn"; }
+
+function render(){
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  var lvl = document.getElementById('levelSel').value;
+  var typ = document.getElementById('typeSel').value;
+  var cert = document.getElementById('certSel').value;
+  var out = [];
+  for(var i=0;i<COURSES.length;i++){
+    var c = COURSES[i];
+    if(activeCat!=="All" && c.c!==activeCat) continue;
+    if(lvl && c.l!==lvl) continue;
+    if(typ && c.type!==typ) continue;
+    if(cert && certClass(c.cert)!==cert) continue;
+    if(q){
+      var hay = (c.t+" "+c.p+" "+c.c+" "+c.desc+" "+c.cert).toLowerCase();
+      if(hay.indexOf(q)===-1) continue;
+    }
+    out.push(c);
+  }
+  var grid = document.getElementById('grid');
+  var html = "";
+  for(var j=0;j<out.length;j++){
+    var k = out[j];
+    var badge = k.type==="free"
+      ? '<span class="pricebadge free">FREE</span>'
+      : '<span class="pricebadge paid">PAID</span>';
+    var priceLine = k.type==="paid"
+      ? '<div class="priceline">'+esc(k.price)+(k.price.indexOf("/month")>-1?' <span class="per">subscription on Coursera</span>':'')+'</div>'
+      : '<div class="priceline" style="color:var(--accent)">Free to learn</div>';
+    html += '<article class="card">'
+      + '<div class="card-top"><span class="provider">'+esc(k.p)+'</span>'+badge+'</div>'
+      + '<h3>'+esc(k.t)+'</h3>'
+      + '<p>'+esc(k.desc)+'</p>'
+      + priceLine
+      + '<div class="meta"><span>Level: '+esc(k.l)+'</span><span>'+esc(k.d)+'</span></div>'
+      + '<div class="certline">Certificate: '+esc(k.cert)+'</div>'
+      + '<a class="start" href="'+k.u+'" target="_blank" rel="noopener">View course &amp; enrol →</a>'
+      + '</article>';
+  }
+  grid.innerHTML = html;
+  document.getElementById('empty').style.display = out.length? "none":"block";
+  document.getElementById('resultLine').innerHTML = 'Showing <b>'+out.length+'</b> of '+COURSES.length+' courses'
+    + (activeCat!=="All" ? ' in <b>'+esc(activeCat)+'</b>' : '')
+    + (typ ? (typ==="free" ? ' · <b>Free only</b>' : ' · <b>Paid only</b>') : '');
+}
+
+function renderChips(){
+  var box = document.getElementById('chips'); var html="";
+  for(var i=0;i<CATS.length;i++){
+    var n = CATS[i]==="All" ? COURSES.length : COURSES.filter(function(c){return c.c===CATS[i];}).length;
+    html += '<button type="button" class="chip" data-cat="'+CATS[i]+'" aria-pressed="'+(CATS[i]===activeCat)+'">'+CATS[i]+' · '+n+'</button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.chip');
+  for(var b=0;b<btns.length;b++){
+    btns[b].addEventListener('click', function(){ activeCat = this.getAttribute('data-cat'); renderChips(); render(); });
+  }
+}
+
+function renderPlatforms(){
+  var html="";
+  for(var i=0;i<PLATFORMS.length;i++){
+    var p = PLATFORMS[i];
+    html += '<div class="plat"><b>'+esc(p.n)+'</b><span>'+esc(p.d)+'</span><a href="'+p.u+'" target="_blank" rel="noopener">Visit platform →</a></div>';
+  }
+  document.getElementById('platGrid').innerHTML = html;
+}
+
+var freeCount = COURSES.filter(function(c){return c.type==="free";}).length;
+document.getElementById('statCourses').textContent = COURSES.length;
+document.getElementById('statFree').textContent = freeCount;
+document.getElementById('statPaid').textContent = COURSES.length - freeCount;
+document.getElementById('statProviders').textContent = PLATFORMS.length;
+
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('levelSel').addEventListener('change', render);
+document.getElementById('typeSel').addEventListener('change', render);
+document.getElementById('certSel').addEventListener('change', render);
+renderChips(); renderPlatforms(); render();
+</script>
+</body>
+</html>
